@@ -1,0 +1,71 @@
+# config.yaml - IDS/IPS & Threat Simulation Framework
+# Blue Team configuration file
+#
+# PURPOSE: Centralises every value that was previously hardcoded across
+#         auto_responder.py, sniffer_defense.py and alert_logger.py.
+#         SOC analysts edit this file - they never touch Python source code.
+
+
+# Detection thresholds (sliding-window counters)
+# Tune these values based on your network's baseline traffic profile.
+
+thresholds:
+  syn_flood:      50    # SYN packets from one IP within the window -> SYN Flood
+  port_scan:      15    # Distinct destination ports from one IP -> Port Scan
+  icmp_flood:     30   # ICMP packets from one IP within the window -> ICMP Flood
+  brute_force_ssh: 8   # TCP SYN packets to port 22 from one IP -> SSH Brute-Force
+  udp_large_bytes: 500  # UDP payload size threshold (bytes) -> Anomalous UDP
+  ip_large_bytes: 1500  # IP packet length threshold (bytes) -> Oversized IP
+
+# Time window in seconds. Counters are reset at the end of each window.
+# Shorter windows = more sensitive but more noisy; longer = more resilient.
+time_window_seconds: 30
+
+# Whitelist - IPs that are NEVER blocked or alerted on
+# Add gateway, Blue Team host, monitoring servers, etc.
+
+whitelist:
+  - "127.0.0.1"
+  - "::1"
+  # - "192.168.1.1"   # Example: gateway
+  # - "172.16.0.1"   # Example: Blue Team host
+
+
+# Network interface for packet capture
+# Use null to let Scapy pick the default interface.
+
+capture:
+  interface: null   # e.g. "eth0", "ens33" - null = Scapy default
+  bpf_filter: "tcp or icmp" # Berkeley Packet Filter - drops noise at kernel level
+  pcap_output_dir: "./captures"   # Directory where .pcap files are saved
+
+
+# Logging
+
+logging:
+  log_dir: "./logs"
+  log_prefix: "security_events"
+  rotation_interval: "midnight"   # midnight | H | D - when to rotate the log file
+  backup_count: 30   # Number of rotated log files to keep
+  console_level: "INFO"     # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  file_level: "DEBUG"
+
+
+# OS Audit
+
+audit:
+  output_dir: "./reports"
+  # Replace with actual IPs in your lab environment.
+  probe_hosts:
+    - "8.8.8.8"   # ICMP connectivity check
+  probe_ports:
+    - 22
+    - 80
+    - 443
+
+
+# Firewall (used by firewall_hardening.sh and alert_logger.py)
+
+firewall:
+  backup_dir: "/root/firewall_backups"
+  ufw_log_level: "medium"    # off | low | medium | high | full

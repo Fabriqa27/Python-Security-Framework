@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  red_team:
+    build: ./red_team
+    container_name: red_team_attacker
+    networks:
+      sim_net:
+        ipv4_address: 10.0.0.5
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+  blue_team:
+    build: ./blue_team
+    container_name: blue_team_defender
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    networks:
+      sim_net:
+        ipv4_address: 10.0.0.4
+
+networks:
+  sim_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.0.0.0/24
