@@ -8,7 +8,7 @@ Casi todo el material de aprendizaje sobre este tema se queda enredado en diagra
 
 ## Arquitectura de la Red Virtual
 
-El despliegue se gestiona completamente mediante Docker Compose, estableciendo una red privada dedicada (`sim_net`) que simula un segmento corporativo controlado.
+El despliegue se gestiona completamente mediante Docker Compose, estableciendo una red privada dedicada (`sim_net`) que va a simular un segmento corporativo controlado.
 
 * **Servidor Defensivo (Blue Team - 10.0.0.4):** Ejecuta de forma continua el motor de detección y los mecanismos de respuesta automática. Cuenta con privilegios del sistema para manipular el cortafuegos perimetral.
 * **Estación Atacante (Red Team - 10.0.0.5):** Actúa como el adversario externo o una amenaza interna comprometida. Dispone de herramientas para reconocimiento y denegación de servicio.
@@ -29,7 +29,7 @@ El despliegue se gestiona completamente mediante Docker Compose, estableciendo u
 ## Componentes Técnicos
 
 ### 1. Núcleo Defensivo (Blue Team)
-La suite defensiva opera de manera modular para evitar la saturación de recursos y garantizar un análisis estructurado.
+La suite defensiva trabahara de manera modular para evitar la saturación de recursos y garantizar un análisis estructurado.
 
 * `sniffer_defense.py`: Captura tráfico de red en tiempo real mediante Scapy. Utiliza filtros BPF ("Berkeley Packet Filter") para descartar el ruido de la red antes de procesar los paquetes, almacenando las capturas sospechosas directamente en formato `.pcap` compatible con Wireshark. No acumula datos en memoria RAM de forma global, eliminando el riesgo de cuelgues por falta de memoria ("Out of Memory").
 * `auto_responder.py`: El cerebro analítico. Implementa una estructura de ventana deslizante ("sliding window") que reinicia los contadores estadísticos de forma periódica. Mantiene un registro por dirección IP para evaluar si se superan los límites de conexiones permitidas.
@@ -48,7 +48,7 @@ Desarrollada para poner a prueba los umbrales configurados en la defensa sin rec
 
 ## Configuración del Sistema (`config.yaml`)
 
-Toda la lógica operacional se encuentra centralizada en un único archivo de configuración. Los analistas de seguridad modifican estos valores para calibrar el entorno sin alterar el código fuente de los scripts:
+Toda la lógica operacional se encuentrara centralizada en un único archivo de configuración. Los analistas de seguridad puedenn modifican estos valores para calibrar el entorno sin alterar el código fuente de los scripts:
 
 ```yaml
 thresholds:
